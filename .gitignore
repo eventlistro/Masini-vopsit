@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+.vercel
+# Surse mari și notițe interne: rămân doar local
+_source
+clips
+keyframes
+PLAN.md
+CLIPS.md
+KEYFRAMES.md
+.impeccable
+.env*

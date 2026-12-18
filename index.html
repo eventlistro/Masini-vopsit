@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicii Auto Premium Iași · Vopsitorie, tinichigerie, mecanică</title>
+    <meta name="description" content="Vopsitorie și tinichigerie auto în Iași, de peste 20 de ani. Constatare gratuită, diagnoză gratuită și mașină la schimb pe durata lucrării. Șos. Manta Roșie 14." />
+    <meta property="og:title" content="Servicii Auto Premium Iași" />
+    <meta property="og:description" content="Orice lovitură are o ieșire. Constatare gratuită și mașină la schimb pe durata lucrării." />
+    <meta property="og:image" content="/img/K6.jpg" />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/frames/desktop/f_0001.webp" as="image" media="(min-width: 820px)" />
+    <link rel="preload" href="/frames/mobile/f_0001.webp" as="image" media="(max-width: 819px)" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoBodyShop",
+        "name": "Servicii Auto Premium Iași",
+        "telephone": "+40756834834",
+        "image": "/img/K6.jpg",
+        "address": { "@type": "PostalAddress", "streetAddress": "Șos. Manta Roșie 14", "addressLocality": "Iași", "addressCountry": "RO" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 47.1345306, "longitude": 27.594033 },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:30", "closes": "17:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "12:00" }
+        ],
+        "sameAs": ["https://www.facebook.com/share/1CQGyHJbhJ/", "https://www.tiktok.com/@servicii.auto.iasi"]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div class="loader__mark">SERVICII AUTO <b>PREMIUM</b></div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+    </div>
+
+    <header class="nav" id="nav">
+      <a href="#top" class="nav__brand" aria-label="Servicii Auto Premium Iași">
+        <span class="nav__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15h6l2-3h3v6h-3l-2-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9l5-3M16 12h6M16 15l5 3" stroke="#2e7bff" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="nav__name">Servicii Auto Premium<small>Iași</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Meniu">
+        <a href="#servicii">Servicii</a>
+        <a href="#lucrari">Lucrări</a>
+        <a href="#proces">Cum lucrăm</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--ghost nav__call" data-phone>0756 834 834</a>
+    </header>
+
+    <main id="top">
+      <!-- FILMUL: canvas fix, scrub pe scroll -->
+      <section class="film" id="film" aria-label="Povestea unei reparații">
+        <div class="film__stage">
+          <canvas class="film__canvas" id="filmCanvas" aria-hidden="true"></canvas>
+          <div class="film__shade"></div>
+          <div class="film__chapters" id="chapters"></div>
+          <ol class="film__rail" id="rail" aria-hidden="true"></ol>
+          <div class="film__hint" id="hint"><span></span>Derulează</div>
+        </div>
+      </section>
+
+      <div class="tape" aria-hidden="true"></div>
+
+      <section class="section offers">
+        <div class="offers__grid">
+          <div class="offer"><b>0 lei</b><span>Constatare tinichigerie-vopsitorie</span></div>
+          <div class="offer"><b>0 lei</b><span>Diagnoză mecanică</span></div>
+          <div class="offer"><b>Mașină<br />la schimb</b><span>Pe toată durata lucrării</span></div>
+          <div class="offer"><b>20+ ani</b><span>În domeniul auto</span></div>
+        </div>
+      </section>
+
+      <section class="section services" id="servicii">
+        <header class="section__head reveal">
+          <p class="kicker">Servicii</p>
+          <h2>Se rezolvă orice lucrare.<br /><em>Dar mai întâi vedem mașina.</em></h2>
+        </header>
+        <div class="services__grid" id="services"></div>
+      </section>
+
+      <section class="section work" id="lucrari">
+        <header class="section__head reveal">
+          <p class="kicker">Înainte / după</p>
+          <h2>Trage de linie.<br /><em>Diferența vorbește.</em></h2>
+        </header>
+        <div class="ba" id="ba">
+          <img class="ba__img ba__after" src="/img/K6.jpg" alt="După reparație" loading="lazy" />
+          <div class="ba__clip"><img class="ba__img ba__before" src="/img/K1.jpg" alt="Înainte de reparație" loading="lazy" /></div>
+          <div class="ba__handle" role="slider" tabindex="0" aria-label="Compară înainte și după" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+          <span class="ba__tag ba__tag--l">Înainte</span>
+          <span class="ba__tag ba__tag--r">După</span>
+          <span class="ba__demo" hidden>Imagine demonstrativă</span>
+        </div>
+        <p class="ba__label" id="baLabel"></p>
+        <div class="social reveal">
+          <p>Lucrări noi, filmate în atelier, în fiecare săptămână:</p>
+          <div class="social__links">
+            <a class="btn btn--ghost" data-link="facebook" target="_blank" rel="noopener">Facebook · 2.9K</a>
+            <a class="btn btn--ghost" data-link="tiktok" target="_blank" rel="noopener">TikTok · 2.3K</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process" id="proces">
+        <header class="section__head reveal">
+          <p class="kicker">Cum lucrăm</p>
+          <h2>Patru pași.<br /><em>Fără nicio obligație.</em></h2>
+        </header>
+        <ol class="steps" id="steps"></ol>
+      </section>
+
+      <section class="section quote" id="recenzii">
+        <blockquote class="quote__body reveal" id="quote"></blockquote>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="contact__info reveal">
+          <p class="kicker">Te așteptăm</p>
+          <h2>Vino la o<br /><em>constatare gratuită.</em></h2>
+          <p class="status" id="status"></p>
+          <dl class="hours" id="hours"></dl>
+          <p class="addr" data-address></p>
+          <div class="contact__ctas">
+            <a class="btn btn--primary" data-phone>Sună acum</a>
+            <a class="btn btn--wa" data-link="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn--ghost" data-link="mapsDirections" target="_blank" rel="noopener">Indicații</a>
+          </div>
+        </div>
+        <div class="contact__map reveal">
+          <iframe id="map" title="Hartă: Șos. Manta Roșie 14, Iași" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__big">Orice lovitură<br />are o ieșire.</div>
+      <div class="footer__row">
+        <span>© <span id="year"></span> Servicii Auto Premium Iași</span>
+        <span data-address></span>
+        <a data-phone></a>
+      </div>
+    </footer>
+
+    <a class="fab" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+    </a>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
