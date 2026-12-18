@@ -2,7 +2,7 @@ import './styles.css'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { initFrames, onFrames, frameState, drawFilm } from './frames.js'
+import { initFrames, onFrames, frameState, drawFilm, warmAround, frameIndex } from './frames.js'
 import { BRAND, HOURS, HOURS_TEXT, SERVICES, STEPS, REVIEWS, BEFORE_AFTER, CHAPTERS, FILM_SECONDS, FILM_CUTS } from './config.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -76,20 +76,36 @@ let H = 0
 let filmT = 0
 
 function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+  // Cadrele au 1600 px; un canvas mai dens nu adaugă detaliu, doar cost de umplere.
   W = canvas.clientWidth
   H = canvas.clientHeight
+  const dpr = Math.min(window.devicePixelRatio || 1, W > 1100 ? 1 : 1.5)
   canvas.width = Math.round(W * dpr)
   canvas.height = Math.round(H * dpr)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  render()
+  render(true)
 }
 
-function render() {
+let lastKey = ''
+let dirty = true
+const CUT_WIN = 0.45
+function render(force = false) {
+  // Desenăm doar când se schimbă cadrul (sau suntem într-un crossfade, unde contează și fracțiunea).
+  // Cu amestecul între cadre, orice schimbare de poziție contează; rotunjim ca să nu redesenăm degeaba.
+  const key = filmT.toFixed(3)
+  if (!force && key === lastKey) return
+  lastKey = key
   ctx.fillStyle = '#0b0d10'
   ctx.fillRect(0, 0, W, H)
-  drawFilm(ctx, filmT, W, H, FILM_CUTS, 0.45)
+  drawFilm(ctx, filmT, W, H, FILM_CUTS, CUT_WIN)
+  warmAround(frameIndex(filmT))
 }
+gsap.ticker.add(() => {
+  if (dirty) {
+    dirty = false
+    render()
+  }
+})
 
 // Opacitatea fiecărui capitol în funcție de poziția din film.
 function updateChapters(t) {
@@ -113,7 +129,7 @@ function updateChapters(t) {
 }
 
 /* ---------- scroll ---------- */
-const lenis = new Lenis({ lerp: 0.085, smoothWheel: !reduced })
+const lenis = new Lenis({ lerp: 0.1, smoothWheel: !reduced })
 lenis.on('scroll', ScrollTrigger.update)
 gsap.ticker.add((time) => lenis.raf(time * 1000))
 gsap.ticker.lagSmoothing(0)
@@ -127,15 +143,16 @@ $$('a[href^="#"]').forEach((a) =>
   }),
 )
 
+const hint = $('#hint')
 ScrollTrigger.create({
   trigger: '#film',
   start: 'top top',
   end: 'bottom bottom',
   onUpdate: (self) => {
     filmT = self.progress * FILM_SECONDS
-    render()
+    dirty = true
     updateChapters(filmT)
-    $('#hint').style.opacity = self.progress > 0.01 ? 0 : 1
+    hint.style.opacity = self.progress > 0.01 ? 0 : 1
   },
 })
 
@@ -199,7 +216,7 @@ function intro() {
   if (introDone) return
   introDone = true
   $('#loader').classList.add('is-done')
-  render()
+  render(true)
   if (reduced) return
   const first = chapterEls[0]
   gsap.from($$('.line > span', first), { yPercent: 110, duration: 1.3, stagger: 0.1, ease: 'power4.out', delay: 0.25 })
@@ -208,9 +225,11 @@ function intro() {
 }
 
 onFrames((s) => {
-  bar.style.width = Math.min(100, (s.loaded / Math.max(1, Math.ceil(s.count / 8))) * 100) + '%'
+  bar.style.transform = `scaleX(${Math.min(1, s.loaded / Math.max(1, Math.ceil(s.count / 8)))})`
   if (s.ready) intro()
-  render()
+  render(true)
 })
 initFrames().catch(() => intro())
 setTimeout(intro, 6000) // plasă de siguranță pe conexiuni lente
+
+if (import.meta.env.DEV) window.__frames = frameState

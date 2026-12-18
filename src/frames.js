@@ -1,20 +1,39 @@
 // Secvența de cadre a filmului (public/frames, generată cu `npm run frames`).
 // Încărcare „grosier → fin”: scrub-ul e utilizabil imediat și devine fluid pe parcurs.
 
-const state = { count: 0, images: [], loaded: 0, ready: false, fps: 12 }
+const state = { count: 0, images: [], loaded: 0, ready: false, fps: 12, focus: 0 }
 const listeners = new Set()
 export const frameState = state
 export const onFrames = (fn) => (listeners.add(fn), () => listeners.delete(fn))
 const emit = () => listeners.forEach((fn) => fn(state))
 
-const loadImage = (src) =>
-  new Promise((resolve) => {
-    const img = new Image()
-    img.decoding = 'async'
-    img.onload = () => resolve(img)
-    img.onerror = () => resolve(null)
-    img.src = src
-  })
+// Decodăm imaginea înainte s-o marcăm disponibilă: altfel prima desenare
+// o decodează sincron pe firul principal și sacadează scroll-ul.
+const loadImage = async (src) => {
+  const img = new Image()
+  img.decoding = 'async'
+  img.src = src
+  try {
+    await img.decode()
+    return img
+  } catch {
+    return null
+  }
+}
+
+// Încălzește cadrele din jurul poziției curente (browserul le poate fi aruncat din cache-ul decodat).
+let lastWarm = -1
+export function warmAround(i, radius = 8) {
+  state.focus = i
+  if (Math.abs(i - lastWarm) < 3) return
+  lastWarm = i
+  for (let d = -radius; d <= radius; d++) {
+    const img = state.images[i + d]
+    if (img && img.decode) img.decode().catch(() => {})
+  }
+}
+
+export const frameIndex = (t) => Math.round(t * state.fps)
 
 export async function initFrames() {
   const res = await fetch('/frames/manifest.json', { cache: 'no-cache' })
@@ -32,11 +51,27 @@ export async function initFrames() {
     for (let i = 0; i < count; i += step) if (!seen.has(i)) (seen.add(i), order.push(i))
 
   const firstBatch = Math.ceil(count / 32)
+  const busy = new Set()
   let cursor = 0
-  const worker = async () => {
+  // Prioritate: întâi cadrele din jurul poziției curente a vizitatorului, apoi ordinea grosier → fin.
+  const next = () => {
+    const c = state.focus
+    for (let d = 0; d <= 18; d++) {
+      for (const i of [c + d, c - d]) {
+        if (i >= 0 && i < count && !state.images[i] && !busy.has(i)) return i
+      }
+    }
     while (cursor < order.length) {
       const i = order[cursor++]
+      if (!state.images[i] && !busy.has(i)) return i
+    }
+    return -1
+  }
+  const worker = async () => {
+    for (let i = next(); i !== -1; i = next()) {
+      busy.add(i)
       state.images[i] = await loadImage(url(i))
+      busy.delete(i)
       state.loaded++
       if (!state.ready && state.loaded >= firstBatch) state.ready = true
       if (state.loaded % 8 === 0 || state.loaded === count) emit()
@@ -87,6 +122,17 @@ export function drawFilm(ctx, t, w, h, cuts = [], windowSec = 0.5) {
       return
     }
   }
-  const img = nearest(f)
+  // Între două cadre: amestec proporțional cu poziția exactă, ca mișcarea să nu sară la 12 fps.
+  const fi = Math.max(0, Math.min(state.count - 1, t * state.fps))
+  const a = Math.floor(fi)
+  const frac = fi - a
+  const A = state.images[a]
+  const B = state.images[Math.min(state.count - 1, a + 1)]
+  if (A && B && frac > 0.02) {
+    cover(ctx, A, w, h)
+    cover(ctx, B, w, h, frac)
+    return
+  }
+  const img = A || nearest(f)
   if (img) cover(ctx, img, w, h)
 }

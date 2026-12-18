@@ -29,12 +29,12 @@ render() { # $1 = set, $2 = video, $3 = filtru, $4 = calitate
 }
 
 echo "→ desktop"
-render desktop "$IN" "scale='min(1920,iw)':-2:flags=lanczos" 70
+render desktop "$IN" "scale='min(1600,iw)':-2:flags=lanczos" 72
 echo "→ mobil"
 if [ -n "$IN_MOBILE" ]; then
   render mobile "$IN_MOBILE" "scale='min(900,iw)':-2:flags=lanczos" 68
 else
-  render mobile "$IN" "crop=ih*9/16:ih,scale='min(900,iw)':-2:flags=lanczos" 68
+  render mobile "$IN" "crop=ih*9/16:ih,scale='min(720,iw)':-2:flags=lanczos" 68
 fi
 
 COUNT=$(ls "$OUT/desktop" | wc -l | tr -d ' ')
